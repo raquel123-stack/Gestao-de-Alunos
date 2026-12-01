@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestão de Alunos</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .aviso {
+        color: crimson;
+      }
+      .texto-aprovado {
+        color: green;
+      }
+      .texto-reprovado {
+        color: crimson;
+      }
+    </style>
+  </head>
+  <body>
+    <form id="formulario">
+      <p>
+        <label>Nome Completo</label><br />
+        <input type="text" id="nome" placeholder="Digite seu nome completo" />
+      </p>
+      <p>
+        <label>Idade</label><br />
+        <!--A regra de que a idade deverá ser um número maior que zero, já foi feita pelo html.-->
+        <input
+          type="number"
+          id="idade"
+          min="10"
+          max="120"
+          placeholder="Selecione sua idade"
+        />
+      </p>
+
+      <select id="turma">
+        <option value="">Selecione sua turma</option>
+        <option value="DS-01">DS-01</option>
+        <option value="DS-02">DS-02</option>
+        <option value="DS-03">DS-03</option>
+      </select>
+
+      <p>
+        <label>Primeira Nota</label><br />
+        <input
+          type="number"
+          id="notaUm"
+          min="0"
+          max="10"
+          placeholder="Selecione sua primeira nota"
+        />
+      </p>
+      <p>
+        <label>Segunda Nota</label><br />
+        <input
+          type="number"
+          id="notaDois"
+          min="0"
+          max="10"
+          placeholder="Selecione sua segunda nota"
+        />
+      </p>
+
+      <button type="submit" id="botao">Enviar</button>
+      <p id="aviso"></p>
+
+      <!--Uma tabela para a visualização dos alunos cadastrados-->
+      <table id="lista-alunos">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Idade</th>
+            <th>Turma</th>
+            <th>Nota 1</th>
+            <th>Nota 2</th>
+            <th>Média</th>
+            <th>Situação</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="lista-estudantes">
+          <!--A medida que os alunos forem cadastrados, cada tabela vazia será preenchida com os valores recebidos-->
+        </tbody>
+      </table>
+      <p>Total: <span id="total-estudantes">0</span></p>
+      <p>Aprovados: <span id="total-aprovados">0</span></p>
+      <p>Reprovados: <span id="total-reprovados">0</span></p>
+    </form>
+
+    <script src="script.js"></script>
+  </body>
+</html>
