@@ -1,10 +1,9 @@
 
-/* Configuração do fundo e da letra da página */
+/* Configuração geral da página */
 body {
-    font-family: Arial, sans-serif; 
-    background-color: #eaf2f8; 
-    margin: 0; 
-    padding: 20px; 
+    font-family: Arial, sans-serif;
+    background-color: #f0f2f5;
+    margin: 20px;
 }
 
 /* Configuração do título Gestão de Alunos */
@@ -13,115 +12,115 @@ h1 {
     color: #2c3e50; 
 }
 
-/* Configuração da parte onde fica o formulário */
-#formulario {
-    background-color: white; 
-    max-width: 900px; 
-    margin: 20px auto; 
-    padding: 25px;
-    border-radius: 10px; 
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+/* Formulário */
+form {
+
+    background-color: white;
+    width: 90%;
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+    border-radius: 10px;
 }
 
-/* Deixa os nomes dos campos em negrito */
+/* Títulos e textos */
 label {
-    font-weight: bold; 
-    color: #34495e; 
+    font-weight: bold;
+    color: #333;
 }
 
-/* Configuração dos campos de digitação e seleção */
+/* Campos de texto e números */
 input, select {
     width: 100%;
-    padding: 10px; 
-    margin-top: 8px;
-    border: 1px solid #bdc3c7; 
-    border-radius: 5px; 
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
     box-sizing: border-box;
-    font-size: 14px;
 }
 
-/* Muda a borda quando clicamos em um campo */
-input:focus, select:focus {
-    outline: none;
-    border-color: #3498db;
-}
-
-/* Configuração do botão de enviar */
-#botao {
-    background-color: #3498db; 
+/* Botão enviar */
+button {
+    background-color: #2878c7;
     color: white;
-    padding: 12px 25px;
-    border: none; 
-    border-radius: 5px; 
-    cursor: pointer;
-    font-size: 16px; 
-}
-
-/* Efeito quando passa o mouse no botão enviar */
-#botao:hover {
-    background-color: #217dbb; 
-}
-
-/* Configuração das mensagens de erro */
-.aviso {
-    color: crimson; 
-    font-weight: bold; 
-}
-
-/* Configuração para quando o aluno for aprovado */
-.texto-aprovado {
-    color: green; 
-    font-weight: bold; 
-}
-
-/* Configuração para quando o aluno for reprovado */
-.texto-reprovado {
-    color: crimson; 
-    font-weight: bold; 
-}
-
-/* Configuração geral da tabela de alunos */
-#lista-alunos {
-    width: 100%; 
-    border-collapse: collapse; 
-    margin-top: 25px; 
-}
-
-/* Configuração dos títulos da tabela */
-#lista-alunos th {
-    background-color: #3498db; 
-    color: white; 
-    padding: 12px; 
-}
-
-/* Configuração dos dados que aparecem na tabela */
-#lista-alunos td {
-    text-align: center; 
-    border: 1px solid #ddd;
-}
-
-/* Muda a cor das linhas pares da tabela */
-#lista-alunos tr:nth-child(even) {
-    background-color: #f2f6fa; 
-}
-
-/* Configuração do botão excluir */
-#lista-alunos button {
-    background-color: #e74c3c; 
-    color: white; 
+    padding: 10px 20px;
     border: none;
-    padding: 7px 12px; 
-    border-radius: 5px; 
+    border-radius: 5px;
     cursor: pointer;
 }
 
-/* Muda a cor quando passa o mouse no botão excluir */
-#lista-alunos button:hover {
-    background-color: #c0392b;
+/* Quando passar o mouse no botão */
+button:hover {
+    background-color: #185a96;
 }
 
-/* Configuração dos textos de total, aprovados e reprovados */
-#formulario > p {
-    color: #2c3e50; 
-    font-weight: bold; 
+/* Mensagem de aviso */
+.aviso {
+    color: red;
+    font-weight: bold;
+}
+
+/* Tabela de alunos */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+/* Cabeçalho da tabela */
+th {
+    background-color: #2878c7;
+    color: white;
+    padding: 10px;
+}
+
+/* Células da tabela */
+td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+/* Cor das linhas */
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* Texto aprovado */
+.texto-aprovado {
+    color: green;
+    font-weight: bold;
+}
+
+/* Texto reprovado */
+.texto-reprovado {
+    color: red;
+    font-weight: bold;
+}
+
+/* Botão excluir */
+td button {
+    background-color: #dc3545;
+}
+
+/* Efeito do botão excluir */
+td button:hover {
+    background-color: #a71d2a;
+}
+
+/* Resumo dos alunos */
+#total-estudantes {
+    font-weight: bold;
+    color: #191c1f;
+}
+
+#total-aprovados {
+    font-weight: bold;
+    color: rgb(25, 27, 25);
+}
+
+#total-reprovados {
+    font-weight: bold;
+    color: rgb(19, 18, 18);
 }
