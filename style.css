@@ -1,0 +1,142 @@
+/* Configuração geral da página */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0f2f5;
+  margin: 20px;
+}
+
+/* Configuração do título Gestão de Alunos */
+h1 {
+  text-align: center;
+  color: #2c3e50;
+}
+
+/* Formulário */
+form {
+  background-color: white;
+  max-width: 600px;
+  width: 100%;
+  margin: auto;
+  padding: 20px;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+/* Títulos e textos */
+label {
+  font-weight: bold;
+  color: #333;
+}
+
+/* Campos de texto e números */
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+/* Botão enviar e limpar*/
+button {
+  background-color: #2878c7;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Conteiner da tabela */
+.table-conteiner {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+/* Tabela de alunos */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Cabeçalho da tabela */
+th {
+  background-color: #2878c7;
+  color: white;
+  padding: 10px;
+}
+
+/* Células da tabela */
+td {
+  padding: 10px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+.lista-vazia {
+  text-align: center;
+  color: #666; 
+  font-style: italic;
+}
+
+/* Cor das linhas */
+tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+/* Botão excluir */
+td button {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+td button:hover {
+    background-color: #971522;
+}
+
+/* Resumo dos alunos */
+#total-estudantes,
+#total-aprovados ,
+#total-reprovados{
+  font-weight: bold;
+  color: rgb(19, 18, 18);
+}
+
+/* Resultado dos Totais */
+.resultado-totais {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-left: 1rem;
+}
+
+.resultado-totais span {
+  margin-right: 1rem;
+}
+
+/* Tela Responsiva */
+@media (width <= 678px) {
+  table {
+    table-layout: auto;
+    width: 100%;
+  }
+
+  th, td {
+    white-space: nowrap; /*mantem o conteúdo de uma célula numa linha só.*/
+    padding: 8px 6px;
+    font-size: 0.75rem;
+  }
+
+  td button {
+    padding: 2px 6px;
+    font-size: 0.7rem;
+  }
+}

@@ -8,17 +8,21 @@
     <style>
       .aviso {
         color: crimson;
+        font-weight: bold;
       }
       .texto-aprovado {
         color: green;
+        font-weight: bold;
       }
       .texto-reprovado {
         color: crimson;
+        font-weight: bold;
       }
     </style>
   </head>
   <body>
     <form id="formulario">
+      <h1>Gestão de Alunos</h1>
       <p>
         <label>Nome Completo</label><br />
         <input type="text" id="nome" placeholder="Digite seu nome completo" />
@@ -63,30 +67,38 @@
         />
       </p>
 
+      <button type="reset">Limpar</button>
       <button type="submit" id="botao">Enviar</button>
       <p id="aviso"></p>
 
       <!--Uma tabela para a visualização dos alunos cadastrados-->
-      <table id="lista-alunos">
-        <thead>
-          <tr>
-            <th>Nome</th>
-            <th>Idade</th>
-            <th>Turma</th>
-            <th>Nota 1</th>
-            <th>Nota 2</th>
-            <th>Média</th>
-            <th>Situação</th>
-            <th>Ações</th>
-          </tr>
-        </thead>
-        <tbody id="lista-estudantes">
-          <!--A medida que os alunos forem cadastrados, cada tabela vazia será preenchida com os valores recebidos-->
-        </tbody>
-      </table>
-      <p>Total: <span id="total-estudantes">0</span></p>
-      <p>Aprovados: <span id="total-aprovados">0</span></p>
-      <p>Reprovados: <span id="total-reprovados">0</span></p>
+      <div class="table-conteiner">
+        <table id="lista-alunos">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Idade</th>
+              <th>Turma</th>
+              <th>Nota 1</th>
+              <th>Nota 2</th>
+              <th>Média</th>
+              <th>Situação</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="lista-estudantes">
+            <tr>
+              <td colspan="8" class="lista-vazia">Nenhum estudante cadastrado ainda</td>
+            </tr>
+            <!--A medida que os alunos forem cadastrados, cada célula vazia será preenchida com os dados recebidos-->
+          </tbody>
+        </table>
+      </div>
+      <div class="resultado-totais">
+        <p>Total: <span id="total-estudantes">0</span></p>
+        <p>Aprovados: <span id="total-aprovados">0</span></p>
+        <p>Reprovados: <span id="total-reprovados">0</span></p>
+      </div>
     </form>
 
     <script src="script.js"></script>

@@ -22,6 +22,7 @@ form.addEventListener("submit", (event) => {
   aviso.textContent = "";
   aviso.classList.add("aviso");
 
+  // Validação dos requisitos
   if (nome === "") {
     aviso.textContent = "Digite seu nome completo";
     document.querySelector("#nome").focus();
@@ -50,6 +51,13 @@ form.addEventListener("submit", (event) => {
     aviso.textContent = "Selecione a segunda nota";
     document.querySelector("#notaDois").focus();
     return;
+  }
+  // Se o nome for repetido0 e é da mesma turma registrada, a função é chamada
+  if (verificarNomeDuplicado(nome, turma)) {
+    aviso.textContent =
+      "O estudante '" + nome + "' já está cadastrado nesta turma!";
+    document.querySelector("#nome").focus();
+    return; // Bloqueia o cadastro aqui
   }
 
   //Cáculo da Média do aluno
@@ -85,7 +93,16 @@ form.addEventListener("submit", (event) => {
 
 // Função separada para atualizar a listagem e os contadores do resumo
 function atualizarTela() {
-  lista.innerHTML = ""; // Limpa a lsita antes de desenhar novamente
+  lista.innerHTML = ""; // Limpa a lista antes de desenhar novamente
+
+  // Se a lista estiver vazia
+  if (listaEstudantes.length === 0) {
+    const linhaVazia = document.createElement("tr");
+    linhaVazia.innerHTML =
+      '<td colspan="8" class="lista-vazia">Nenhum estudante cadastrado ainda</td>';
+
+    lista.appendChild(linhaVazia); // Adiciona na tabela
+  }
 
   let totalAprov = 0;
   let totalReprov = 0;
@@ -134,11 +151,13 @@ function atualizarTela() {
     tdSituacao.appendChild(spanSituacao); // Coloca o span dentro da célula de situação
 
     const tdAcoes = document.createElement("td");
+    // Criando botão de excluir
     const excluir = document.createElement("button");
     excluir.textContent = "Excluir";
-
+    excluir.classList.add("botao-excluir");
+    // Caso hovuer um evento de "click", a linha de dados da tabela será deletada
     excluir.addEventListener("click", () => {
-      listaEstudantes.splice(i, 1);
+      listaEstudantes.splice(i, 1); // 'i' é o índice da array e '1' é a quantidade de itens que queremos remover da array.
       atualizarTela();
     });
     tdAcoes.appendChild(excluir); // Coloca o botão dentro da célula de ações
@@ -159,4 +178,19 @@ function atualizarTela() {
   total.textContent = listaEstudantes.length;
   totalAprovados.textContent = totalAprov;
   totalReprovados.textContent = totalReprov;
+}
+
+// Função para verificar se o nome já foi registrado, e se é da mesma turma do nome já registrado
+function verificarNomeDuplicado(nome, turma) {
+  const nomeFormatado = nome.trim().toLowerCase();
+
+  for (let i = 0; i < listaEstudantes.length; i++) {
+    const aluno = listaEstudantes[i];
+
+    if (aluno.nome.trim().toLowerCase() === nomeFormatado && aluno.turma === turma) {
+      return true;
+    }
+  }
+
+  return false;
 }
